@@ -10,7 +10,39 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_03_10_064208) do
+ActiveRecord::Schema[7.2].define(version: 2025_05_06_082708) do
+  create_table "favorites", charset: "utf8mb4", force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "hospital_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "hospitals", charset: "utf8mb4", force: :cascade do |t|
+    t.string "name"
+    t.text "image1"
+    t.string "address"
+    t.string "phone_number"
+    t.boolean "emergency_transport"
+    t.datetime "emergency_updated_at"
+    t.text "message"
+    t.datetime "message_updated_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "hospital_id"
+    t.string "region"
+  end
+
+  create_table "notifications", charset: "utf8mb4", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "hospital_id", null: false
+    t.string "message"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["hospital_id"], name: "index_notifications_on_hospital_id"
+    t.index ["user_id"], name: "index_notifications_on_user_id"
+  end
+
   create_table "users", charset: "utf8mb4", force: :cascade do |t|
     t.string "provider", default: "email", null: false
     t.string "uid", default: "", null: false
@@ -30,9 +62,13 @@ ActiveRecord::Schema[7.2].define(version: 2025_03_10_064208) do
     t.text "tokens"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "hospital_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["uid", "provider"], name: "index_users_on_uid_and_provider", unique: true
   end
+
+  add_foreign_key "notifications", "hospitals"
+  add_foreign_key "notifications", "users"
 end

@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  image1: MyText
+  address: MyString
+  phone_number: MyString
+  emergency_transport: false
+  emergency_updated_at: 2025-03-13 08:02:54
+  message: MyText
+  message_updated_at: 2025-03-13 08:02:54
+
+two:
+  name: MyString
+  image1: MyText
+  address: MyString
+  phone_number: MyString
+  emergency_transport: false
+  emergency_updated_at: 2025-03-13 08:02:54
+  message: MyText
+  message_updated_at: 2025-03-13 08:02:54
