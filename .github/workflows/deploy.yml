@@ -28,7 +28,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
@@ -61,13 +61,13 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ASSUME_ROLE_ARN }}
           role-duration-seconds: 1800
 
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
       - run: docker-compose -f docker-compose.prod.yml up -d --build api web
 
       - name: Cache bundle
         id: cache-bundle
-        uses: actions/cache@v2
+        uses: actions/cache@v4
         with:
           path: vendor/bundle
           key: gems-v1-${{ hashFiles('Gemfile.lock') }}
