@@ -80,7 +80,7 @@ jobs:
 
       - name: Push nginx image to ecr
         env:
-          DOCKER_BUILDKIT: 0  # BuildKit 無効化
+          DOCKER_BUILDKIT: 0
           ECR_REGISTRY: ${{ steps.amazon-ecr-login.outputs.registry }}
           ECR_REPOSITORY: test-nginx
         run: |
@@ -93,7 +93,7 @@ jobs:
 
       - name: Push ruby image to ecr
         env:
-          DOCKER_BUILDKIT: 0  # BuildKit 無効化
+          DOCKER_BUILDKIT: 0
           ECR_REGISTRY: ${{ steps.amazon-ecr-login.outputs.registry }}
           ECR_REPOSITORY: test-rails-api
         run: |
@@ -104,20 +104,22 @@ jobs:
           docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
           docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
 
-- name: Download current task definition
-  run: |
-    aws ecs describe-task-definition --task-definition $SERVICE_NAME --query taskDefinition > task-definition.json
+      - name: Download current task definition
+        run: |
+          aws ecs describe-task-definition --task-definition $SERVICE_NAME --query taskDefinition > task-definition.json
 
-- name: Update image in task definition
-  run: |
-    jq '.containerDefinitions[0].image = "${{ steps.amazon-ecr-login.outputs.registry }}/${{ env.SERVICE_NAME }}-ruby:${{ env.IMAGE_TAG }}"' task-definition.json > new-task-def.json
+      - name: Update image in task definition
+        run: |
+          jq '.containerDefinitions[0].image = "${{ steps.amazon-ecr-login.outputs.registry }}/${{ env.SERVICE_NAME }}-ruby:${{ env.IMAGE_TAG }}"' task-definition.json > new-task-def.json
 
-- name: Register new task definition
-  run: |
-    aws ecs register-task-definition --cli-input-json file://new-task-def.json
+      - name: Register new task definition
+        run: |
+          aws ecs register-task-definition --cli-input-json file://new-task-def.json
 
-- name: Update ECS service to use new task definition
-  run: |
-    NEW_REVISION=$(aws ecs describe-task-definition --task-definition $SERVICE_NAME --query "taskDefinition.revision" --output text)
-    aws ecs update-service --cluster $SERVICE_NAME --service $SERVICE_NAME --task-definition $SERVICE_NAME:$NEW_REVISION
-
+      - name: Update ECS service to use new task definition
+        run: |
+          NEW_REVISION=$(aws ecs describe-task-definition --task-definition $SERVICE_NAME --query "taskDefinition.revision" --output text)
+          aws ecs update-service \
+            --cluster $SERVICE_NAME \
+            --service $SERVICE_NAME \
+            --task-definition $SERVICE_NAME:$NEW_REVISION
