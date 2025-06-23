@@ -8,4 +8,3 @@ namespace :db do
       puts "ユーザー削除＆IDリセット完了！"
     end
   end
-  

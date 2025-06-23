@@ -1,16 +1,15 @@
 module Api
   module V1
     class HospitalsController < ApplicationController
-      
-      before_action :set_hospital, only: [:show, :update]
+      before_action :set_hospital, only: [ :show, :update ]
 
       def index
         hospitals = Hospital.all
 
         if params[:name].present?
-          hospitals = hospitals.where('name LIKE ?', "%#{params[:name]}%")
+          hospitals = hospitals.where("name LIKE ?", "%#{params[:name]}%")
         end
-      
+
         if params[:region].present?
           hospitals = hospitals.where(region: params[:region])
         end
@@ -23,7 +22,7 @@ module Api
 
         render json: hospitals_with_favorite_status
       end
-      
+
 
       def show
         render json: @hospital
