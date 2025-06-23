@@ -20,15 +20,31 @@
 # Any libraries that use a connection pool or another resource pool should
 # be configured to provide at least as many connections as the number of
 # threads. This includes Active Record's `pool` parameter in `database.yml`.
-threads_count = ENV.fetch("RAILS_MAX_THREADS", 3)
-threads threads_count, threads_count
+# frozen_string_literal: true
 
-# Specifies the `port` that Puma will listen on to receive requests; default is 3000.
-port ENV.fetch("PORT", 3000)
+max_threads_count = ENV.fetch("RAILS_MAX_THREADS", 5)
+min_threads_count = ENV.fetch("RAILS_MIN_THREADS") { max_threads_count }
+threads min_threads_count, max_threads_count
 
-# Allow puma to be restarted by `bin/rails restart` command.
+# 開発環境ならワーカータイムアウトを長く（デバッグ用）
+worker_timeout 3600 if ENV.fetch("RAILS_ENV", "development") == "development"
+
+# 環境を設定（デフォルトはdevelopment）
+environment ENV.fetch("RAILS_ENV", "development")
+
+# 本番環境ならUNIXソケットで待ち受け、ログもファイルにリダイレクト
+if ENV.fetch("RAILS_ENV", "development") == "development"
+  port ENV.fetch("PORT", 3000)
+else
+  app_root = File.expand_path("..", __dir__)
+  bind "unix://#{app_root}/tmp/sockets/puma.sock"
+  stdout_redirect "#{app_root}/log/puma.stdout.log", "#{app_root}/log/puma.stderr.log", true
+end
+
+pidfile ENV.fetch("PIDFILE", "tmp/pids/server.pid")
+
+# 本番環境でマルチプロセスを使いたいならコメントを外す（サーバースペックに合わせて）
+# workers ENV.fetch("WEB_CONCURRENCY") { 2 }
+# preload_app!
+
 plugin :tmp_restart
-
-# Specify the PID file. Defaults to tmp/pids/server.pid in development.
-# In other environments, only set the PID file if requested.
-pidfile ENV["PIDFILE"] if ENV["PIDFILE"]

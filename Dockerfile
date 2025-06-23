@@ -1,27 +1,34 @@
-FROM ruby:3.4.2  
+FROM ruby:3.1.2-alpine3.15
 
-# 必要なパッケージをインストール
-RUN apt-get update -qq && apt-get install -y \
-    build-essential \
-    libpq-dev \
-    nodejs \
-    default-mysql-client \
-    vim \
-    libyaml-dev
+# 環境変数の設定（任意）
+ENV LANG=C.UTF-8 \
+    TZ=Asia/Tokyo \
+    BUNDLER_VERSION=2.4.22
+
+# 必要なパッケージを apk でインストール
+RUN apk update && apk add --no-cache \
+  build-base \
+  libpq \
+  nodejs \
+  mysql-client \
+  mysql-dev \
+  vim \
+  yaml-dev \
+  tzdata \
+  bash \
+  git
+
 
 # 作業ディレクトリの作成
 RUN mkdir /myapp
-
 WORKDIR /myapp
 
-# Gemfile と Gemfile.lock をコピー
+# Gemfile と Gemfile.lock をコピーして bundle install
 COPY Gemfile Gemfile.lock ./
-
-# Gemのインストール
-RUN bundle install
+RUN gem install bundler -v "$BUNDLER_VERSION" && bundle install
 
 # アプリケーションのコードをコピー
 COPY . .
 
 # コンテナ起動時のコマンドを設定
-CMD ["bash", "-c", "rm -f tmp/pids/server.pid && bundle exec rails s -p 3000 -b '0.0.0.0'"]
+CMD ["sh", "-c", "rm -f tmp/pids/server.pid && bundle exec rails s -p 3000 -b '0.0.0.0'"]
