@@ -75,7 +75,7 @@ jobs:
           path: vendor/bundle
           key: gems-v1-${{ hashFiles('Gemfile.lock') }}
 
-      - run: docker-compose -f docker-compose.prod.yml exec -T api bundle
+      - run: docker compose -f docker-compose.prod.yml exec -T api bundle
         if: ${{ !steps.cache-bundle.outputs.cache-hit }}
 
       - uses: aws-actions/amazon-ecr-login@v1
