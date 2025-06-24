@@ -117,10 +117,24 @@ jobs:
       - name: Download current task definition
         run: |
           aws ecs describe-task-definition --task-definition $SERVICE_NAME --query taskDefinition > task-definition.json
+      
+      - name: Strip unneeded fields from task definition
+        run: |
+          jq '{
+           family,
+           taskRoleArn,
+           executionRoleArn,
+           networkMode,
+           containerDefinitions,
+           requiresCompatibilities,
+           cpu,
+           memory
+          }' task-definition.json > stripped-task-def.json
 
       - name: Update image in task definition
         run: |
-          jq '.containerDefinitions[0].image = "${{ steps.amazon-ecr-login.outputs.registry }}/${{ env.SERVICE_NAME }}-ruby:${{ env.IMAGE_TAG }}"' task-definition.json > new-task-def.json
+          jq '.containerDefinitions[0].image = "${{ steps.amazon-ecr-login.outputs.registry }}/${{ env.SERVICE_NAME }}-ruby:${{ env.IMAGE_TAG }}"' \
+          stripped-task-def.json > new-task-def.json
 
       - name: Register new task definition
         run: |
