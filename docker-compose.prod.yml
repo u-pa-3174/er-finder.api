@@ -25,7 +25,7 @@ services:
   web:
     build:
       context: .
-      dockerfile: ./Nginx/Dockerfile
+      dockerfile: ./nginx/Dockerfile
     volumes:
       # - ./Nginx:/app/public
       # - ./tmp/sockets:/app/tmp/sockets
