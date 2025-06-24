@@ -27,7 +27,7 @@ services:
       context: .
       dockerfile: ./Nginx/Dockerfile
     volumes:
-      # - ./nginx:/app/public
+      # - ./Nginx:/app/public
       # - ./tmp/sockets:/app/tmp/sockets
       - public-data:/app/public
       - tmp-data:/app/tmp
