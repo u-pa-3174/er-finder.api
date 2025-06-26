@@ -142,8 +142,13 @@ jobs:
 
       - name: Update ECS service to use new task definition
         run: |
-          NEW_REVISION=$(aws ecs describe-task-definition --task-definition $SERVICE_NAME --query "taskDefinition.revision" --output text)
+          NEW_REVISION=$(aws ecs describe-task-definition \
+            --task-definition $SERVICE_NAME \
+            --query "taskDefinition.revision" \
+            --output text)
+
           aws ecs update-service \
-            --cluster $SERVICE_NAME \
-            --service $SERVICE_NAME \
-            --task-definition $SERVICE_NAME:$NEW_REVISION
+            --cluster ${SERVICE_NAME}-ecs-cluster \
+            --service ${SERVICE_NAME}-app-service \
+            --task-definition ${SERVICE_NAME}:$NEW_REVISION
+ 
