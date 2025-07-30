@@ -50,7 +50,8 @@ test:
 #
 production:
   <<: *default
-  database: er_finder_db
-  host: <%= Rails.application.credentials.db[:rds_host] %>
-  username: <%= Rails.application.credentials.db[:rds_user_name] %>
-  password: <%= Rails.application.credentials.db[:rds_password] %>
+  database: <%= ENV["DB_NAME"] %>
+  username: <%= ENV["DB_USERNAME"] %>
+  password: <%= ENV["DB_PASSWORD"] %>
+  host: <%= ENV["DB_HOST"] %>
+
