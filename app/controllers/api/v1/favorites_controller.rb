@@ -2,12 +2,7 @@ class Api::V1::FavoritesController < ApplicationController
     before_action :authenticate_api_v1_user!
 
 
-    def index
-        @hospitals = Hospital.all
-      render json: @hospitals
-        @favorites = current_api_v1_user.favorites.includes(:hospital)
-        render json: @favorites, each_serializer: FavoriteSerializer, status: :ok
-      end
+    
 
 
       def create
