@@ -1,11 +1,12 @@
 Rails.application.routes.draw do
-  mount ActionCable.server => '/cable'  # これを追加
 
   namespace :api do
     namespace :v1 do
       resources :hospitals, only: [:index, :show, :create, :update, :destroy] do
-        resource :favorites, only: [:index, :create, :destroy]
+        resources :favorites, only: [:create, :destroy]
       end
+
+      get 'favorites', to: 'favorites#index'
 
       resources :notifications, only: [:index]
 

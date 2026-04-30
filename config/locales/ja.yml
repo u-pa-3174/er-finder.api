@@ -1,0 +1,17 @@
+ja:
+  activerecord:
+    errors:
+      models:
+        user:
+          attributes:
+            email:
+              taken: "このメールアドレスはすでに登録されています"
+              blank: "を入力してください"
+              invalid: "の形式が正しくありません"
+            password:
+              blank: "を入力してください"
+              too_short: "は6文字以上で入力してください"
+            name:
+              blank: "を入力してください"
+            hospital_id:
+              blank: "を入力してください"

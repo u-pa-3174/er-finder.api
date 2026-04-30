@@ -22,6 +22,7 @@ gem "rack-cors"
 gem "devise"
 gem "devise_token_auth"
 gem "devise-i18n"
+gem 'rails-i18n'
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"
 
