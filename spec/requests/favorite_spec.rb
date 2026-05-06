@@ -5,7 +5,6 @@ RSpec.describe 'Favorites', type: :request do
   let!(:hospital) { Hospital.create!(name: 'Sample Hospital', address: 'Sample Address') }
 
   before do
-    # 認証トークンを設定
     @auth_headers = auth_headers(user)
   end
 
@@ -23,17 +22,17 @@ RSpec.describe 'Favorites', type: :request do
 
   describe 'DELETE /api/v1/hospitals/:id/favorites' do
     it '認証済みユーザーがお気に入りから削除できる' do
-      # まず、お気に入りに追加
       post "/api/v1/hospitals/#{hospital.id}/favorites", headers: @auth_headers
       expect(response).to have_http_status(:created)
 
-      # お気に入りから削除
-      delete "/api/v1/hospitals/#{hospital.id}/favorites", headers: @auth_headers
-      expect(response).to have_http_status(:no_content) # 204 No Content に修正
+      favorite = Favorite.find_by(user: user, hospital: hospital)
+      delete "/api/v1/hospitals/#{hospital.id}/favorites/#{favorite.id}", headers: @auth_headers
+      expect(response).to have_http_status(:no_content)
     end
 
     it '未認証のユーザーはお気に入りから削除できない' do
-      delete "/api/v1/hospitals/#{hospital.id}/favorites"
+      favorite = Favorite.create!(user: user, hospital: hospital)
+      delete "/api/v1/hospitals/#{hospital.id}/favorites/#{favorite.id}"
       expect(response).to have_http_status(:unauthorized)
     end
   end
