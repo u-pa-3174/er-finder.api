@@ -5,7 +5,6 @@ gem "rails", "~> 7.2.2"
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem "sprockets-rails"
 # Use mysql as the database for Active Record
-gem "mysql2", "~> 0.5"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
@@ -58,6 +57,7 @@ group :development do
   gem 'letter_opener_web'
   gem 'letter_opener'
   gem 'launchy'
+  gem "mysql2", "~> 0.5"
 end
 
 group :test do
@@ -65,4 +65,8 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
   gem "factory_bot_rails"
+end
+
+group :production do
+  gem "pg"
 end
