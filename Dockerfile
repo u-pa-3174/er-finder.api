@@ -9,6 +9,7 @@ ENV LANG=C.UTF-8 \
 RUN apk update && apk add --no-cache \
   build-base \
   libpq \
+  postgresql-dev \
   nodejs \
   mysql-client \
   mysql-dev \
