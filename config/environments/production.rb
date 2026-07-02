@@ -6,7 +6,7 @@ Rails.application.configure do
   config.consider_all_requests_local = false
   config.action_controller.perform_caching = true
   config.assets.compile = false
-  config.active_storage.service = :memory
+  config.active_storage.service = :local
   config.force_ssl = true
 
   config.logger = ActiveSupport::Logger.new(STDOUT)
