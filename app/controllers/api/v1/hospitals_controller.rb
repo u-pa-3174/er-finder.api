@@ -8,9 +8,9 @@ module Api
       def index
         hospitals = Hospital.all
 
-        # ==========================
+        # ========================
         # 検索
-        # ==========================
+        # ========================
         if params[:name].present?
           hospitals = hospitals.where('name LIKE ?', "%#{params[:name]}%")
         end
