@@ -1,21 +1,19 @@
 puts "===== SEED START ====="
 
 # ==========================
-# データ初期化（必要なときだけコメントを外す）
+# データ初期化
 # ==========================
+ActiveStorage::Blob.all.each(&:purge)
+Notification.delete_all
+Hospital.delete_all
+User.delete_all
 
-# ActiveStorage::Blob.all.each(&:purge)
-# Notification.delete_all
-# Hospital.delete_all
-# User.delete_all
-
-# ActiveRecord::Base.connection.execute("ALTER TABLE hospitals AUTO_INCREMENT = 1")
-# ActiveRecord::Base.connection.execute("ALTER TABLE users AUTO_INCREMENT = 1")
+# IDリセット（MySQL）
+ActiveRecord::Base.connection.execute("ALTER TABLE hospitals AUTO_INCREMENT = 1")
 
 # ==========================
 # 地域
 # ==========================
-
 regions = [
   "福島市",
   "郡山市",
@@ -25,29 +23,42 @@ regions = [
   "相馬市"
 ]
 
-image_paths = Dir[Rails.root.join("app/assets/images/hospitals/*")]
+# ==========================
+# 画像取得（ここ重要）
+# ==========================
+image_paths = Dir[Rails.root.join('app/assets/images/hospitals/*')]
 
+# 画像がない場合エラー防止
+if image_paths.empty?
+  puts "⚠️ 画像フォルダが空です"
+end
+
+# ==========================
+# データ作成
+# ==========================
 regions.each do |region|
   10.times do |i|
-    hospital = Hospital.find_or_create_by!(
-      name: "#{region}サンプル病院#{i + 1}"
-    ) do |h|
-      h.address = "#{region}〇〇町#{i + 1}-1"
-      h.region = region
-      h.phone_number = "03-1234-5678"
-      h.emergency_transport = [true, false].sample
-      h.emergency_updated_at = Time.current
-      h.message = "現在、通常診療を行っています。"
-      h.message_updated_at = Time.current
-    end
+    hospital = Hospital.create!(
+      name: "#{region}サンプル病院#{i + 1}",
+      address: "#{region}〇〇町#{i + 1}-1",
+      region: region,
+      phone_number: "03-1234-5678",
+      emergency_transport: [true, false].sample,
+      emergency_updated_at: Time.current,
+      message: "現在、通常診療を行っています。",
+      message_updated_at: Time.current
+    )
 
-    if image_paths.any? && !hospital.hospital_image.attached?
+    # ==========================
+    # 画像ランダム付与
+    # ==========================
+    if image_paths.any?
       image_path = image_paths.sample
 
       hospital.hospital_image.attach(
         io: File.open(image_path),
         filename: File.basename(image_path),
-        content_type: "image/png"
+        content_type: "image/png" # jpgならこれ
       )
     end
   end
