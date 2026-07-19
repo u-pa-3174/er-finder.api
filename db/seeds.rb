@@ -4,12 +4,24 @@ puts "===== SEED START ====="
 # データ初期化
 # ==========================
 ActiveStorage::Blob.all.each(&:purge)
+
 Notification.delete_all
 Hospital.delete_all
 User.delete_all
 
-# IDリセット（MySQL）
-ActiveRecord::Base.connection.execute("ALTER TABLE hospitals AUTO_INCREMENT = 1")
+# ==========================
+# IDリセット
+# ==========================
+case ActiveRecord::Base.connection.adapter_name
+when "Mysql2"
+  ActiveRecord::Base.connection.execute("ALTER TABLE notifications AUTO_INCREMENT = 1")
+  ActiveRecord::Base.connection.execute("ALTER TABLE hospitals AUTO_INCREMENT = 1")
+  ActiveRecord::Base.connection.execute("ALTER TABLE users AUTO_INCREMENT = 1")
+when "PostgreSQL"
+  ActiveRecord::Base.connection.reset_pk_sequence!("notifications")
+  ActiveRecord::Base.connection.reset_pk_sequence!("hospitals")
+  ActiveRecord::Base.connection.reset_pk_sequence!("users")
+end
 
 # ==========================
 # 地域
@@ -24,11 +36,10 @@ regions = [
 ]
 
 # ==========================
-# 画像取得（ここ重要）
+# 画像取得
 # ==========================
-image_paths = Dir[Rails.root.join('app/assets/images/hospitals/*')]
+image_paths = Dir[Rails.root.join("app/assets/images/hospitals/*")]
 
-# 画像がない場合エラー防止
 if image_paths.empty?
   puts "⚠️ 画像フォルダが空です"
 end
@@ -49,16 +60,13 @@ regions.each do |region|
       message_updated_at: Time.current
     )
 
-    # ==========================
-    # 画像ランダム付与
-    # ==========================
     if image_paths.any?
       image_path = image_paths.sample
 
       hospital.hospital_image.attach(
         io: File.open(image_path),
         filename: File.basename(image_path),
-        content_type: "image/png" # jpgならこれ
+        content_type: "image/png"
       )
     end
   end
