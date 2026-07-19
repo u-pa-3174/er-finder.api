@@ -32,5 +32,7 @@ RUN gem install bundler -v "$BUNDLER_VERSION" && bundle install
 COPY . .
 
 # コンテナ起動時のコマンドを設定
+#CMD ["sh", "-c", "bundle exec rails db:migrate && exec bundle exec puma -C config/puma.rb"]
 
-CMD ["sh", "-c", "bundle exec rails db:migrate && rm -f tmp/pids/server.pid && bundle exec rails s -p 3000 -b '0.0.0.0'"]
+#seed用
+CMD ["sh", "-c", "bundle exec rails db:migrate && bundle exec rails db:seed && exec bundle exec puma -C config/puma.rb"]
