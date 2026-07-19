@@ -26,25 +26,15 @@ max_threads_count = ENV.fetch("RAILS_MAX_THREADS", 5)
 min_threads_count = ENV.fetch("RAILS_MIN_THREADS") { max_threads_count }
 threads min_threads_count, max_threads_count
 
-# 開発環境ならワーカータイムアウトを長く（デバッグ用）
 worker_timeout 3600 if ENV.fetch("RAILS_ENV", "development") == "development"
 
-# 環境を設定（デフォルトはdevelopment）
 environment ENV.fetch("RAILS_ENV", "development")
 
-# 本番環境ならUNIXソケットで待ち受け、ログもファイルにリダイレクト
-if ENV.fetch("RAILS_ENV", "development") == "development"
-  port ENV.fetch("PORT", 3000)
-else
-  app_root = File.expand_path("..", __dir__)
-  bind "unix://#{app_root}/tmp/sockets/puma.sock"
-  stdout_redirect "#{app_root}/log/puma.stdout.log", "#{app_root}/log/puma.stderr.log", true
-end
+port ENV.fetch("PORT", 3000)
 
 pidfile ENV.fetch("PIDFILE", "tmp/pids/server.pid")
 
-# 本番環境でマルチプロセスを使いたいならコメントを外す（サーバースペックに合わせて）
-# workers ENV.fetch("WEB_CONCURRENCY") { 2 }
-# preload_app!
+workers ENV.fetch("WEB_CONCURRENCY", 2)
+preload_app!
 
 plugin :tmp_restart
