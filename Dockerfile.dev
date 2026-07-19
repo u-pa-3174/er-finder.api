@@ -1,59 +1,41 @@
-FROM ruby:3.1.2-alpine3.15 AS builder
-
-ENV ROOT="/app"
-ENV LANG=C.UTF-8
-ENV TZ=Asia/Tokyo
-
-WORKDIR ${ROOT}
-
-RUN apk update && \
-    apk add --no-cache \
-        gcc \
-        g++ \
-        libc-dev \
-        libxml2-dev \
-        linux-headers \
-        make \
-        mariadb-dev \
-        mariadb-client \
-        git \
-        vim \
-        tzdata && \
-    apk add --virtual build-packs --no-cache \
-        build-base \
-        libcurl
-
-COPY Gemfile ${ROOT}
-COPY Gemfile.lock ${ROOT}
-
-RUN bundle install
-
-RUN apk del build-packs
-
-# ----------- 本番環境ステージ -----------
 FROM ruby:3.1.2-alpine3.15
 
-ENV ROOT="/app"
-ENV LANG=C.UTF-8
-ENV TZ=Asia/Tokyo
+# 環境変数の設定（任意）
+ENV LANG=C.UTF-8 \
+    TZ=Asia/Tokyo \
+    BUNDLER_VERSION=2.4.22
 
-RUN apk update && \
-    apk add --no-cache \
-        mariadb-dev \
-        mariadb-client \
-        git \
-        vim \
-        tzdata
+# 必要なパッケージを apk でインストール
+RUN apk update && apk add --no-cache \
+  build-base \
+  libpq \
+  postgresql-dev \
+  nodejs \
+  mysql-client \
+  mysql-dev \
+  vim \
+  yaml-dev \
+  tzdata \
+  bash \
+  git
 
-WORKDIR ${ROOT}
 
-COPY --from=builder /usr/local/bundle /usr/local/bundle
-COPY . ${ROOT}
-COPY entrypoint.sh /usr/bin/
+# 作業ディレクトリの作成
+RUN mkdir /myapp
+WORKDIR /myapp
 
-RUN chmod +x /usr/bin/entrypoint.sh
-ENTRYPOINT ["entrypoint.sh"]
+# Gemfile と Gemfile.lock をコピーして bundle install
+COPY Gemfile Gemfile.lock ./
+RUN gem install bundler -v "$BUNDLER_VERSION" && bundle install
 
-EXPOSE 3001
+# アプリケーションのコードをコピー
+COPY . .
 
-CMD ["rails", "server", "-b", "0.0.0.0"]
+# コンテナ起動時のコマンドを設定
+
+#開発用
+CMD ["sh", "-c", "bundle exec rails db:migrate && bundle exec rails s -p 3000 -b '0.0.0.0'"]
+
+#seed用
+#CMD ["sh", "-c", "bundle exec rails db:migrate && bundle exec rails db:seed && bundle exec rails s -p 3000 -b '0.0.0.0'"]
+
