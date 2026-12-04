@@ -1,17 +1,14 @@
-puts "===== SEED START ====="
+puts "SEED START"
 
-# ==========================
 # データ初期化
-# ==========================
 ActiveStorage::Blob.all.each(&:purge)
 
 Notification.delete_all
 Hospital.delete_all
 User.delete_all
 
-# ==========================
+
 # IDリセット
-# ==========================
 case ActiveRecord::Base.connection.adapter_name
 when "Mysql2"
   ActiveRecord::Base.connection.execute("ALTER TABLE notifications AUTO_INCREMENT = 1")
@@ -23,9 +20,6 @@ when "PostgreSQL"
   ActiveRecord::Base.connection.reset_pk_sequence!("users")
 end
 
-# ==========================
-# 地域
-# ==========================
 regions = [
   "福島市",
   "郡山市",
@@ -35,18 +29,12 @@ regions = [
   "相馬市"
 ]
 
-# ==========================
-# 画像取得
-# ==========================
 image_paths = Dir[Rails.root.join("app/assets/images/hospitals/*")]
 
 if image_paths.empty?
   puts "⚠️ 画像フォルダが空です"
 end
 
-# ==========================
-# データ作成
-# ==========================
 regions.each do |region|
   10.times do |i|
     hospital = Hospital.create!(
@@ -72,4 +60,4 @@ regions.each do |region|
   end
 end
 
-puts "===== SEED END ====="
+puts "SEED END"

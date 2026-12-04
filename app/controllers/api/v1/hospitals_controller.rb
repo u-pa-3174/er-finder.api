@@ -8,31 +8,27 @@ module Api
       def index
         hospitals = Hospital.all
 
-        # ========================
+        
         # 検索
-        # ========================
         if params[:name].present?
           hospitals = hospitals.where('name LIKE ?', "%#{params[:name]}%")
         end
+
 
         if params[:region].present?
           hospitals = hospitals.where(region: params[:region])
         end
 
-        # ==========================
-        # ページネーション（超重要）
-        # ==========================
+
+        # ページネーション
         hospitals = hospitals.page(params[:page]).per(10)
 
-        # ==========================
-        # お気に入り情報
-        # ==========================
+
         favorited_ids =
           current_api_v1_user ? current_api_v1_user.favorites.pluck(:hospital_id) : []
 
-        # ==========================
+
         # JSON整形
-        # ==========================
         hospitals_with_favorite_status = hospitals.map do |hospital|
           hospital.as_json.merge(
             is_favorited: favorited_ids.include?(hospital.id),
@@ -40,9 +36,7 @@ module Api
           )
         end
 
-        # ==========================
-        # レスポンス（ここが最重要）
-        # ==========================
+
         render json: {
           hospitals: hospitals_with_favorite_status,
           total_pages: hospitals.total_pages,
