@@ -17,16 +17,11 @@ class Hospital < ApplicationRecord
     if saved_change_to_emergency_transport?
       favorites.includes(:user).each do |favorite|
         user = favorite.user
-        notification = Notification.create(
+        notification = Notification.create!(
           user: user,
           hospital: self,
           message: "#{name}の緊急搬送情報が更新されました",
         )
-
-        NotificationChannel.broadcast_to(user, {
-          message: notification.message,
-          hospital_name: name,
-        })
       end
     end
   end
