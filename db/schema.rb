@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_06_121526) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_08_163058) do
   create_table "active_storage_attachments", charset: "utf8mb4", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -39,17 +39,6 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_06_121526) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
-  create_table "chat_rooms", charset: "utf8mb4", force: :cascade do |t|
-    t.bigint "sender_id"
-    t.bigint "receiver_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.datetime "last_read_sender_at"
-    t.datetime "last_read_receiver_at"
-    t.index ["receiver_id"], name: "index_chat_rooms_on_receiver_id"
-    t.index ["sender_id"], name: "index_chat_rooms_on_sender_id"
-  end
-
   create_table "favorites", charset: "utf8mb4", force: :cascade do |t|
     t.integer "user_id"
     t.integer "hospital_id"
@@ -71,19 +60,6 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_06_121526) do
     t.string "region"
     t.integer "manager_user_id"
     t.datetime "emergency_transport_updated_at"
-  end
-
-  create_table "messages", charset: "utf8mb4", force: :cascade do |t|
-    t.bigint "chat_room_id", null: false
-    t.bigint "sender_id", null: false
-    t.bigint "receiver_id", null: false
-    t.text "content"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.integer "user_id"
-    t.index ["chat_room_id"], name: "index_messages_on_chat_room_id"
-    t.index ["receiver_id"], name: "index_messages_on_receiver_id"
-    t.index ["sender_id"], name: "index_messages_on_sender_id"
   end
 
   create_table "notifications", charset: "utf8mb4", force: :cascade do |t|
@@ -124,11 +100,6 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_06_121526) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "chat_rooms", "users", column: "receiver_id"
-  add_foreign_key "chat_rooms", "users", column: "sender_id"
-  add_foreign_key "messages", "chat_rooms"
-  add_foreign_key "messages", "users", column: "receiver_id"
-  add_foreign_key "messages", "users", column: "sender_id"
   add_foreign_key "notifications", "hospitals"
   add_foreign_key "notifications", "users"
 end
