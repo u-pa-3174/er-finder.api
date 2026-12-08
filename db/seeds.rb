@@ -3,6 +3,7 @@ puts "SEED START"
 # データ初期化
 ActiveStorage::Blob.all.each(&:purge)
 
+
 Notification.delete_all
 Hospital.delete_all
 User.delete_all
@@ -32,7 +33,7 @@ regions = [
 image_paths = Dir[Rails.root.join("app/assets/images/hospitals/*")]
 
 if image_paths.empty?
-  puts "⚠️ 画像フォルダが空です"
+  puts "画像フォルダが空です"
 end
 
 regions.each do |region|
@@ -42,10 +43,9 @@ regions.each do |region|
       address: "#{region}〇〇町#{i + 1}-1",
       region: region,
       phone_number: "03-1234-5678",
-      emergency_transport: [true, false].sample,
+      emergency_transport: true,
       emergency_updated_at: Time.current,
-      message: "現在、通常診療を行っています。",
-      message_updated_at: Time.current
+      message: "現在受け入れ可能です。",
     )
 
     if image_paths.any?
