@@ -3,7 +3,7 @@ Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
       resources :hospitals, only: [:index, :show, :create, :update, :destroy] do
-        resources :favorites, only: [:create, :destroy]
+        resource :favorites, only: [:create, :destroy]
       end
 
       get 'favorites', to: 'favorites#index'
