@@ -1,7 +1,7 @@
 puts "SEED START"
 
 # 消したいときにtrueにする
-if ENV["RESET_SEED"] == "true"
+if ENV["RESET_SEED"] == "farce"
   puts "データ初期化"
   ActiveStorage::Blob.all.each(&:purge)
 
