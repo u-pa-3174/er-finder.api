@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_08_163058) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_13_054636) do
   create_table "active_storage_attachments", charset: "utf8mb4", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -44,6 +44,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_08_163058) do
     t.integer "hospital_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["user_id", "hospital_id"], name: "index_favorites_on_user_id_and_hospital_id", unique: true
   end
 
   create_table "hospitals", charset: "utf8mb4", force: :cascade do |t|
@@ -52,7 +53,6 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_08_163058) do
     t.string "address"
     t.string "phone_number"
     t.boolean "emergency_transport"
-    t.datetime "emergency_updated_at"
     t.text "message"
     t.datetime "message_updated_at"
     t.datetime "created_at", null: false
