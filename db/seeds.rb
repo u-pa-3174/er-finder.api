@@ -1,7 +1,7 @@
 puts "SEED START"
 
-# 消したいときにtrueにする
-if ENV["RESET_SEED"] == "farce"
+# 消したいときだけ RESET_SEED=true を付けて実行する
+if ENV["RESET_SEED"] == "true"
   puts "データ初期化"
   ActiveStorage::Blob.all.each(&:purge)
 
@@ -47,6 +47,22 @@ regions.each do |region|
       )
     end
   end
+end
+
+# デモアカウント
+demo_password = "aaa111"
+User.find_or_create_by!(email: "test1@test.com") do |u|
+  u.name = "デモユーザー"
+  u.password = demo_password
+  u.password_confirmation = demo_password
+end
+
+sample_hospital = Hospital.find_by!(name: "福島市サンプル病院1")
+User.find_or_create_by!(email: "test2@test.com") do |u|
+  u.name = "デモ病院管理者"
+  u.password = demo_password
+  u.password_confirmation = demo_password
+  u.hospital_id = sample_hospital.id
 end
 
 puts "SEED END"
