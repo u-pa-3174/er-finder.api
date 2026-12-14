@@ -50,9 +50,9 @@ https://er-finder-front.vercel.app/home
 ## テスト用デモアカウント
 以下のメールアドレスとパスワードでログインし、サービスを体験していただけます。
 - ログインページ: https://er-finder-front.vercel.app/login
-- メールアドレス: 一般ユーザーアカウント:test1@test.com
+- メールアドレス:　一般ユーザーアカウント:test1@test.com
 
-　　　　　　　　　病院管理ユーザーアカウント:test2@test.com
+　　　　　　　　　　病院管理ユーザーアカウント:test2@test.com
 - パスワード；aaa111
 ---
 
@@ -66,10 +66,10 @@ https://er-finder-front.vercel.app/home
 ---
 
 ## データベース設計
-![ER図](docs/ER図.png)
+![ER図](docs/db.png)
 
 ## 画面遷移図
-![画面遷移図](docs/画面遷移図.png)
+![画面遷移図](docs/screen-flow.png)
 
 
 ## 技術スタック
