@@ -48,7 +48,9 @@ https://er-finder-front.vercel.app/home
 以下のメールアドレスとパスワードでログインし、サービスを体験していただけます。
 - ログインページ： https://er-finder-front.vercel.app/login
 - メールアドレス
+
 一般ユーザーアカウント：test1@test.com
+
 病院管理ユーザーアカウント：test2@test.com
 - パスワード；aaa111
 ---
