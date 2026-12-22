@@ -1,0 +1,23 @@
+name: keepalive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Health check
+        run: |
+          for i in 1 2 3; do
+            if curl -fsS --max-time 90 "${{ secrets.APP_URL }}" > /dev/null; then
+              echo "OK"
+              exit 0
+            fi
+            echo "NG ($i)"
+            sleep 20
+          done
+          echo "Redeploying..."
+          curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
