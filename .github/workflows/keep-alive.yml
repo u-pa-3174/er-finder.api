@@ -2,12 +2,12 @@ name: Keep Render Alive
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/14 * * * *'
   workflow_dispatch:
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Render API
-        run: curl -fsS -o /dev/null https://er-finder-api.onrender.com/up
+      - name: Ping Frontend
+        run: curl -fsS -o /dev/null https://vercel.app
